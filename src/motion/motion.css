@@ -1,0 +1,20 @@
+/* Lenis moves the page itself; the browser's own smooth scrolling would fight it. */
+html.lenis { scroll-behavior: auto !important; }
+html.lenis, html.lenis body { height: auto; }
+
+/* Hero film */
+.hv { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.hv img, .hv video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--hv-pos); }
+.hv video { opacity: 0; transition: opacity .9s ease; }
+.hv video.hv-on { opacity: 1; }
+@media (max-width: 767px) { .hv img, .hv video { object-position: var(--hv-pos-m); } }
+
+/* Hero copy: lines rise from behind an edge, the rest follows softly */
+.hl { display: block; overflow: hidden; padding: .06em .08em .14em 0; margin-bottom: -.14em; }
+.hl > span { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .hl > span { animation: hl-rise 1.15s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(.12s + var(--i, 0) * .1s); transform-origin: 0 100%; }
+  .hf { animation: hf-in .95s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(.3s + var(--i, 0) * .09s); }
+}
+@keyframes hl-rise { from { transform: translateY(112%) rotate(3deg); } }
+@keyframes hf-in { from { opacity: 0; transform: translateY(22px); } }
